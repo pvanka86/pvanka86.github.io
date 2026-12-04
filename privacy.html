@@ -54,28 +54,11 @@
               EMBED-ORIGIN = scheme + host of your embedded link, no path.
       -->
       <iframe id="privacy-notice-frame"
-              src="about:blank"
-              data-notice-src="https://privacy-central.securiti.ai/notice-embed/e3916420-3a03-47bb-bcdf-5a8bcbf90409"
-              title="Privacy notice"
-              style="width:100%; min-height:600px; border:0;"></iframe>
-      <script>
-        (function () {
-          var f = document.getElementById('privacy-notice-frame');
-          var src = f.getAttribute('data-notice-src');
-          src = (src || '').trim();
-          if (src.indexOf('http') === 0) { f.src = src; }
-          else { f.insertAdjacentHTML('afterend', '<p class="notice">No privacy notice embedded yet.</p>'); f.style.display = 'none'; }
-        })();
+        src="https://privacy-central.securiti.ai"
+        title="Privacy notice"
+        style="border:none;width:100%;height:800px;"></iframe>
+      <script src="YOUR_EMBED_HOST/static/embed-notice/js/noticeEmbed.js" async></script>
 
-        // Auto-resize: Securiti's notice iframe posts { type: 'IFRAME_CONTENT_SIZE', payload: { height } }
-        // (see "Creating a privacy notice using a wizard" > deployment). Verify against your release.
-        window.addEventListener('message', function (event) {
-          var d = event.data;
-          if (d && d.type === 'IFRAME_CONTENT_SIZE' && d.payload && d.payload.height) {
-            document.getElementById('privacy-notice-frame').style.height = d.payload.height + 'px';
-          }
-        });
-      </script>
       <!-- ===== END SECURITI-PRIVACY-NOTICE ===== -->
 
       <h2>Your privacy choices</h2>
